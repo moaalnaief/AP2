@@ -1,0 +1,43 @@
+git restore <datei>      # lokale Änderungen verwerfen
+git restore --staged <datei> # staged changes entfernen
+git reset --hard          # alle lokalen Änderungen verwerfen
+git merge <branch>       # Branch in aktuellen Branch mergen
+git rebase <branch>      # Branch auf aktuellen Branch „umsetzen“
+
+
+git stash                # Änderungen temporär speichern
+git stash list           # Stash-Liste anzeigen
+git stash apply          # Stash anwenden
+git stash pop            # Stash anwenden + löschen
+git stash branch <name>  # Stash in neuen Branch übernehmen
+
+
+git diff                 # Unterschiede zu Arbeitskopie anzeigen
+git diff --staged        # Unterschiede zwischen staged und HEAD
+git diff <branch>        # Unterschiede zwischen Branches
+
+
+git reset HEAD <datei>   # staged changes entfernen
+git reset --soft <commit> # Commit zurücksetzen, Änderungen behalten
+git reset --hard <commit> # Commit + Änderungen verwerfen
+git reflog               # alle Referenzen / Historie anzeigen
+git cherry-pick <commit> # einzelnen Commit in aktuellen Branch holen
+
+git config --global --list
+
+git config --global user.name "Dein Name"
+git config --global user.email "deine@email.com"
+
+ssh-keygen -t ed25519 -C "deine@email.com"
+
+
+Rebase
+Stash
+Restore
+Diff
+Reset Soft
+Reset Hard
+Cherry-pick
+Reflog
+
+

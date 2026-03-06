@@ -1,0 +1,18 @@
+1. Feedforward Neural Networks (FNN)
+2. Convolutional Neural Networks (CNN)
+3. Recurrent Neural Networks (RNN)
+4. Autoencoder
+5. Generative Adversarial Networks (GANs)
+6. Transformer
+7. Radial Basis Function Networks (RBFN)
+8. Self-Organizing Maps (SOM)
+9. Spiking Neural Networks (SNN)
+10. Graph Neural Networks (GNN)
+11. Capsule Networks
+12. Deep Belief Networks (DBN)
+13. Long Short-Term Memory Networks (LSTM)
+14. Gated Recurrent Units (GRU)
+15. Residual Networks (ResNet)
+16. DenseNet
+17. Siamese Networks
+18. Attention Mechanisms (ohne Transformer)

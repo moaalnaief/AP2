@@ -1,0 +1,22 @@
+icons8.com
+app.quicktype.io
+https://colab.research.google.com/
+https://excalidraw.com/
+googleFonts
+https://coolors.co
+web scraping
+
+
+Tools 
+
+Svelte
+
+Grafana
+
+Kibana
+
+Power BI und Tableau:
+
+Progressbars, Pie- oder Balkendiagramme und Warnsymbole
+
+JSON Editor Online new Beta Avilable

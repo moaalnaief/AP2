@@ -1,0 +1,8 @@
+| Strategie         | Risiko  | Downtime     | Vorteil          |
+| ----------------- | ------- | ------------ | ---------------- |
+| Big Bang          | Hoch    | Hoch         | Einfach, schnell |
+| Incremental       | Mittel  | Niedrig      | Sicher, flexibel |
+| Blue-Green        | Niedrig | Sehr niedrig | Rollback leicht  |
+| Shadow / Parallel | Niedrig | Sehr niedrig | Testen möglich   |
+
+Migration

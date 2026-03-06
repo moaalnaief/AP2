@@ -1,0 +1,98 @@
+1️⃣ Was ist ein Lock?
+
+Ein Lock ist eine Sperre auf Datenbank-Ressourcen (z. B. Tabellen oder einzelne Zeilen), die sicherstellt, dass nicht mehrere Transaktionen gleichzeitig dieselben Daten verändern oder lesen, wenn das zu Inkonsistenzen führen könnte.
+
+Ziel: Isolation und Konsistenz bewahren.
+
+Wird automatisch von der DBMS oder explizit vom Entwickler gesetzt.
+
+Arten von Locks
+Lock-Typ	Beschreibung
+Shared Lock (S)	Lesen erlaubt, Schreiben blockiert andere Transaktionen.
+Exclusive Lock (X)	Schreiben erlaubt, blockiert Lesen & Schreiben anderer Transaktionen.
+Update Lock (U)	Zwischenstatus, verhindert Deadlocks bei gleichzeitigen Updates.
+Intent Lock (IS / IX)	Wird auf Tabelle gesetzt, wenn einzelne Zeilen gelockt werden.
+
+
+
+| Operation / Konzept                 | Zweck                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------ |
+| **BEGIN TRANSACTION**               | Startet eine neue Transaktion.                                                       |
+| **SAVEPOINT**                       | Setzt einen Punkt innerhalb einer Transaktion, zu dem man zurückrollen kann.         |
+| **ROLLBACK TO SAVEPOINT**           | Rollback bis zu einem bestimmten Savepoint, ohne die ganze Transaktion abzubrechen.  |
+| **SET TRANSACTION ISOLATION LEVEL** | Definiert die Isolation (z. B. Serializable, Repeatable Read).                       |
+| **COMMIT**                          | Alle Änderungen der Transaktion dauerhaft speichern.                                 |
+| **ROLLBACK**                        | Alle Änderungen zurücksetzen.                                                        |
+| **LOCK / SELECT … FOR UPDATE**      | Sperrt bestimmte Datensätze, um Konflikte bei parallelen Transaktionen zu vermeiden. |
+| **Check Constraints / Triggers**    | DB-Mechanismen, die Konsistenz sicherstellen (Teil von Consistency in ACID).         |
+
+
+
+1
+---------------------------------------------------------------
+| Isolation Level                           | Was erlaubt es zu sehen / zu lesen?                                         | Welche Probleme können auftreten?                              | Typische Anwendung                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Read Uncommitted**                      | Kann **ungenommene Änderungen** anderer Transaktionen lesen („Dirty Read“)  | Dirty Reads, Non-Repeatable Reads, Phantom Reads               | Sehr schnell, z. B. Reporting, bei dem leichte Ungenauigkeit akzeptabel ist     |
+| **Read Committed**                        | Nur **committed (bestätigte) Änderungen** werden gelesen                    | Non-Repeatable Reads, Phantom Reads möglich                    | Standard in vielen DBs, guter Kompromiss zwischen Sicherheit & Performance      |
+| **Repeatable Read**                       | Gelesene Zeilen bleiben **während der Transaktion stabil**                  | Phantom Reads möglich                                          | Bei Finanzberechnungen, Bestandsprüfungen, wenn Daten konsistent bleiben müssen |
+| **Serializable**                          | Höchste Isolation: Transaktionen laufen quasi **seriell**, wie nacheinander | Keine Anomalien, aber kann Performance & Deadlocks verursachen | Kritische Updates, Bankkonten, Lagerbestände, maximale Konsistenz               |
+| **Snapshot** (optional, z. B. SQL Server) | Liest eine **Momentaufnahme** der Daten, keine Sperren notwendig            | Keine Dirty / Non-Repeatable Reads, aber alte Daten sichtbar   | Reporting, OLAP, hohe Parallelität                                              |
+
+
+
+
+
+2
+
+
+
+
+
+| Problem                 | Beschreibung                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| **Dirty Read**          | Transaktion liest Daten, die noch nicht committed sind → evtl. später zurückgerollt |
+| **Non-Repeatable Read** | Transaktion liest denselben Datensatz zweimal, aber der Wert hat sich geändert      |
+| **Phantom Read**        | Neue Zeilen erscheinen bei wiederholtem Lesen innerhalb derselben Transaktion       |
+
+
+
+
+
+| Isolation Level      | Lese-Locks                                                 | Schreib-Locks                                            | Bemerkung                                                      |
+| -------------------- | ---------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------- |
+| **Read Uncommitted** | 🔓 Keine Locks auf Lesen                                   | 🔒 Exklusive Locks beim Schreiben                        | Dirty Reads möglich                                            |
+| **Read Committed**   | S (Shared) beim Lesen, wird **nach dem Lesen freigegeben** | X beim Schreiben                                         | Verhindert Dirty Reads, Non-Repeatable & Phantom Reads möglich |
+| **Repeatable Read**  | S beim Lesen **bis Commit**                                | X beim Schreiben                                         | Verhindert Non-Repeatable Reads, Phantom Reads möglich         |
+| **Serializable**     | S beim Lesen **bis Commit**                                | X beim Schreiben, evtl. **Tabellen- oder Bereichslocks** | Verhindert alle Anomalien inkl. Phantom Reads                  |
+| **Snapshot**         | 📝 Keine Locks auf Lesen                                   | X beim Schreiben                                         | Nutzt Versionierung → Leser blockiert nicht, hohe Parallelität |
+
+
+
+
+
+
+
+
+1️⃣ Was ist Durability?
+
+Definition:
+„Wenn eine Transaktion committed wurde, bleiben die Änderungen dauerhaft in der Datenbank gespeichert, auch bei Systemabsturz.“
+
+Ziel:
+Sicherstellen, dass Daten nicht verloren gehen, nachdem Commit() erfolgreich war.
+
+Merkmale:
+
+Datenbank schreibt Änderungen in permanente Speicher (Festplatte, SSD).
+
+Meist über Transaction Logs / Write-Ahead Logs (WAL) implementiert.
+
+Garantiert, dass nach einem Crash alle committed Transaktionen wiederhergestellt werden können.
+
+
+
+
+
+
+
+
